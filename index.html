@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FlavorVerse – Recipes Worth Sharing</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <style>
+    /* ========== CSS VARIABLES ========== */
+    :root {
+      --cream: #fdf8f0;
+      --warm-white: #fffef9;
+      --rust: #c0392b;
+      --rust-dark: #96281b;
+      --rust-light: #e74c3c;
+      --amber: #e67e22;
+      --amber-light: #f39c12;
+      --forest: #27ae60;
+      --charcoal: #2c2c2c;
+      --mid: #555;
+      --light-gray: #f0ebe0;
+      --border: #e8dcc8;
+      --shadow: rgba(44,44,44,0.1);
+      --card-bg: #fff;
+      --body-bg: var(--cream);
+      --text: var(--charcoal);
+      --nav-bg: rgba(253,248,240,0.96);
+      --footer-bg: #1a1a1a;
+    }
+    [data-theme="dark"] {
+      --cream: #1a1a1a;
+      --warm-white: #242424;
+      --charcoal: #f0ebe0;
+      --mid: #b0a890;
+      --light-gray: #2e2e2e;
+      --border: #3a3a3a;
+      --shadow: rgba(0,0,0,0.35);
+      --card-bg: #262626;
+      --body-bg: #1a1a1a;
+      --text: #f0ebe0;
+      --nav-bg: rgba(26,26,26,0.97);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--body-bg);
+      color: var(--text);
+      transition: background 0.4s, color 0.4s;
+      overflow-x: hidden;
+    }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      background: var(--nav-bg) !important;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.8rem 0;
+      position: sticky; top: 0; z-index: 1000;
+      transition: background 0.4s;
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--rust) !important;
+      letter-spacing: -0.5px;
+    }
+    .navbar-brand span { color: var(--amber); }
+    .nav-link {
+      font-weight: 500;
+      color: var(--text) !important;
+      padding: 0.4rem 0.9rem !important;
+      border-radius: 6px;
+      transition: all 0.25s;
+      font-size: 0.92rem;
+    }
+    .nav-link:hover { background: var(--light-gray); color: var(--rust) !important; }
+    .nav-link.active { color: var(--rust) !important; font-weight: 600; }
+    .btn-nav-login {
+      background: transparent;
+      border: 1.5px solid var(--rust);
+      color: var(--rust) !important;
+      border-radius: 8px;
+      padding: 0.38rem 1.1rem !important;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.25s;
+    }
+    .btn-nav-login:hover { background: var(--rust); color: #fff !important; }
+    .btn-nav-signup {
+      background: var(--rust);
+      border: 1.5px solid var(--rust);
+      color: #fff !important;
+      border-radius: 8px;
+      padding: 0.38rem 1.1rem !important;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.25s;
+      margin-left: 6px;
+    }
+    .btn-nav-signup:hover { background: var(--rust-dark); }
+    #darkToggle {
+      background: var(--light-gray);
+      border: none;
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 1rem;
+      transition: all 0.3s;
+      margin-left: 8px;
+    }
+    #darkToggle:hover { background: var(--border); }
+
+    /* ========== HERO ========== */
+    .hero {
+      background: linear-gradient(135deg, #fdf0e0 0%, #fde8d8 40%, #fdf8f0 100%);
+      min-height: 88vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 4rem 0 2rem;
+    }
+    [data-theme="dark"] .hero { background: linear-gradient(135deg,#1e1a16 0%,#241c14 50%,#1a1a1a 100%); }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(192,57,43,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(192,57,43,0.1);
+      color: var(--rust);
+      border: 1px solid rgba(192,57,43,0.2);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.8rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.8px;
+      margin-bottom: 1.4rem;
+      animation: fadeDown 0.6s ease both;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: var(--charcoal);
+      margin-bottom: 1.3rem;
+      animation: fadeDown 0.7s ease 0.1s both;
+    }
+    .hero h1 .accent { color: var(--rust); font-style: italic; }
+    .hero p.lead {
+      font-size: 1.08rem;
+      color: var(--mid);
+      max-width: 500px;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      animation: fadeDown 0.7s ease 0.2s both;
+    }
+    .hero-btns { animation: fadeDown 0.7s ease 0.3s both; }
+    .btn-hero-primary {
+      background: var(--rust);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.78rem 1.8rem;
+      font-weight: 600; font-size: 0.97rem;
+      transition: all 0.28s;
+      box-shadow: 0 4px 18px rgba(192,57,43,0.28);
+    }
+    .btn-hero-primary:hover { background: var(--rust-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(192,57,43,0.35); color:#fff; }
+    .btn-hero-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.78rem 1.6rem;
+      font-weight: 500; font-size: 0.97rem;
+      transition: all 0.25s;
+      margin-left: 12px;
+    }
+    .btn-hero-secondary:hover { border-color: var(--rust); color: var(--rust); }
+    .hero-stats {
+      display: flex; gap: 2rem;
+      margin-top: 2.8rem;
+      animation: fadeDown 0.7s ease 0.4s both;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem; font-weight: 900;
+      color: var(--rust);
+    }
+    .hero-stat .lbl { font-size: 0.78rem; color: var(--mid); font-weight: 500; }
+    .hero-img-wrap {
+      position: relative;
+      animation: fadeLeft 0.9s ease 0.2s both;
+    }
+    .hero-img-wrap img {
+      width: 100%; max-width: 520px;
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.14);
+      object-fit: cover;
+    }
+    .hero-float-card {
+      position: absolute;
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: 0 8px 32px var(--shadow);
+      font-size: 0.82rem;
+      animation: float 3.5s ease-in-out infinite;
+      border: 1px solid var(--border);
+    }
+    .hero-float-card.card1 { bottom: 20%; left: -24px; }
+    .hero-float-card.card2 { top: 14%; right: -20px; animation-delay: 1s; }
+    .card1 .label, .card2 .label { font-weight: 700; font-size: 0.88rem; color: var(--text); }
+    .card1 .sub, .card2 .sub { color: var(--mid); margin-top: 2px; }
+    .stars { color: var(--amber); font-size: 0.8rem; }
+
+    /* ========== SEARCH BAR ========== */
+    .search-section {
+      background: var(--warm-white);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 0;
+    }
+    .search-wrap {
+      display: flex; gap: 10px; align-items: center;
+      max-width: 680px; margin: 0 auto;
+    }
+    .search-input-wrap {
+      flex: 1; position: relative;
+    }
+    .search-input-wrap i {
+      position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+      color: var(--mid); font-size: 1.05rem;
+    }
+    #searchInput {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--body-bg);
+      border-radius: 12px;
+      padding: 0.72rem 1rem 0.72rem 2.8rem;
+      font-size: 0.95rem;
+      color: var(--text);
+      outline: none;
+      transition: border 0.25s, box-shadow 0.25s;
+    }
+    #searchInput:focus { border-color: var(--rust); box-shadow: 0 0 0 3px rgba(192,57,43,0.12); }
+    #searchInput::placeholder { color: #bbb; }
+    .btn-search {
+      background: var(--rust); color: #fff; border: none;
+      border-radius: 12px;
+      padding: 0.72rem 1.5rem;
+      font-weight: 600; font-size: 0.92rem;
+      cursor: pointer; transition: all 0.25s;
+      white-space: nowrap;
+    }
+    .btn-search:hover { background: var(--rust-dark); }
+
+    /* ========== SECTION HEADERS ========== */
+    .section-label {
+      font-size: 0.75rem; text-transform: uppercase;
+      letter-spacing: 1.5px; font-weight: 600;
+      color: var(--rust); margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 800; color: var(--text);
+      line-height: 1.2;
+    }
+    .section-sub { color: var(--mid); font-size: 0.97rem; margin-top: 0.5rem; }
+
+    /* ========== CATEGORY PILLS ========== */
+    .categories-section { padding: 4rem 0; }
+    .cat-pills {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      justify-content: center; margin-top: 2rem;
+    }
+    .cat-pill {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 20px;
+      border-radius: 40px;
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      font-weight: 500; font-size: 0.9rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.25s;
+      text-decoration: none;
+    }
+    .cat-pill:hover, .cat-pill.active {
+      background: var(--rust); border-color: var(--rust);
+      color: #fff !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(192,57,43,0.22);
+    }
+    .cat-pill .icon { font-size: 1.15rem; }
+
+    /* ========== RECIPE CARDS ========== */
+    .recipes-section { padding: 2rem 0 5rem; }
+    .recipe-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: all 0.32s;
+      height: 100%;
+      display: flex; flex-direction: column;
+    }
+    .recipe-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px var(--shadow);
+      border-color: transparent;
+    }
+    .recipe-card-img {
+      height: 200px; overflow: hidden; position: relative;
+    }
+    .recipe-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s;
+    }
+    .recipe-card:hover .recipe-card-img img { transform: scale(1.07); }
+    .recipe-card-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--rust); color: #fff;
+      border-radius: 6px; padding: 3px 10px;
+      font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .fav-btn {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(255,255,255,0.9);
+      border: none; border-radius: 50%;
+      width: 34px; height: 34px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: #ccc;
+      font-size: 1rem; transition: all 0.25s;
+      backdrop-filter: blur(4px);
+    }
+    .fav-btn:hover, .fav-btn.active { color: var(--rust); transform: scale(1.15); }
+    .recipe-card-body {
+      padding: 1.2rem 1.3rem;
+      flex: 1; display: flex; flex-direction: column;
+    }
+    .recipe-card-meta {
+      display: flex; gap: 1rem; align-items: center;
+      font-size: 0.78rem; color: var(--mid);
+      margin-bottom: 0.7rem;
+    }
+    .recipe-card-meta span { display: flex; align-items: center; gap: 4px; }
+    .recipe-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem; line-height: 1.3;
+    }
+    .recipe-card-desc { font-size: 0.84rem; color: var(--mid); line-height: 1.6; flex: 1; }
+    .recipe-card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 1rem; padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .rating { color: var(--amber); font-size: 0.82rem; }
+    .rating span { color: var(--mid); margin-left: 4px; font-size: 0.78rem; }
+    .btn-view {
+      background: var(--light-gray);
+      border: none; border-radius: 8px;
+      padding: 5px 14px;
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--text); cursor: pointer;
+      transition: all 0.22s;
+    }
+    .btn-view:hover { background: var(--rust); color: #fff; }
+
+    /* ========== FEATURED CAROUSEL ========== */
+    .featured-section { padding: 4rem 0; background: var(--warm-white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .carousel-item img {
+      height: 420px; object-fit: cover; border-radius: 18px;
+      filter: brightness(0.72);
+    }
+    .carousel-caption-custom {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 2.5rem 2.5rem 2rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%);
+      border-radius: 0 0 18px 18px;
+      text-align: left;
+    }
+    .carousel-caption-custom h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 800; color: #fff;
+      margin-bottom: 0.4rem;
+    }
+    .carousel-caption-custom p { color: rgba(255,255,255,0.8); font-size: 0.9rem; margin: 0; }
+    .carousel-badge {
+      display: inline-block;
+      background: var(--rust); color: #fff;
+      border-radius: 6px; padding: 3px 12px;
+      font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      margin-bottom: 0.6rem;
+    }
+    .carousel-control-prev, .carousel-control-next {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%; top: 50%; transform: translateY(-50%);
+      backdrop-filter: blur(4px);
+    }
+
+    /* ========== TRENDING SECTION ========== */
+    .trending-section { padding: 4.5rem 0; }
+    .trending-item {
+      display: flex; gap: 1rem; align-items: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      transition: all 0.28s;
+      margin-bottom: 1rem;
+      cursor: pointer;
+    }
+    .trending-item:hover {
+      border-color: var(--rust);
+      box-shadow: 0 6px 24px var(--shadow);
+      transform: translateX(4px);
+    }
+    .trending-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 900;
+      color: var(--border);
+      min-width: 38px; line-height: 1;
+    }
+    .trending-item:hover .trending-num { color: var(--rust); }
+    .trending-img {
+      width: 68px; height: 68px; border-radius: 10px;
+      object-fit: cover; flex-shrink: 0;
+    }
+    .trending-info .title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700; font-size: 0.98rem;
+      color: var(--text); margin-bottom: 4px;
+    }
+    .trending-info .meta { font-size: 0.78rem; color: var(--mid); }
+
+    /* ========== NEWSLETTER ========== */
+    .newsletter-section {
+      background: linear-gradient(135deg, var(--rust) 0%, #8e2318 100%);
+      padding: 4rem 0;
+      position: relative; overflow: hidden;
+    }
+    .newsletter-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+    }
+    .newsletter-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 800; color: #fff;
+      margin-bottom: 0.6rem;
+    }
+    .newsletter-section p { color: rgba(255,255,255,0.8); margin-bottom: 0; }
+    .newsletter-form {
+      display: flex; gap: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 6px;
+      max-width: 420px;
+    }
+    .newsletter-form input {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: #fff; font-size: 0.9rem; padding: 6px 10px;
+    }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.55); }
+    .newsletter-form button {
+      background: #fff; color: var(--rust);
+      border: none; border-radius: 8px;
+      padding: 8px 18px; font-weight: 700; font-size: 0.88rem;
+      cursor: pointer; transition: all 0.25s;
+      white-space: nowrap;
+    }
+    .newsletter-form button:hover { background: var(--amber-light); color: #fff; }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--footer-bg);
+      color: rgba(255,255,255,0.7);
+      padding: 3.5rem 0 1.5rem;
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900; color: #fff;
+      margin-bottom: 0.8rem;
+    }
+    .footer-brand span { color: var(--amber); }
+    footer p { font-size: 0.87rem; line-height: 1.7; max-width: 280px; }
+    .footer-links h6 {
+      color: #fff; font-weight: 700; font-size: 0.85rem;
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+    .footer-links a {
+      display: block; color: rgba(255,255,255,0.6);
+      text-decoration: none; font-size: 0.87rem;
+      margin-bottom: 0.5rem; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--amber); }
+    .footer-socials a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px; color: rgba(255,255,255,0.7);
+      font-size: 1rem; margin-right: 6px;
+      transition: all 0.25s; text-decoration: none;
+    }
+    .footer-socials a:hover { background: var(--rust); color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 2.5rem; padding-top: 1.2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.5rem;
+      font-size: 0.82rem; color: rgba(255,255,255,0.4);
+    }
+
+    /* ========== MODAL ========== */
+    .modal-content {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      color: var(--text);
+    }
+    .modal-header { border-bottom: 1px solid var(--border); }
+    .modal-footer { border-top: 1px solid var(--border); }
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800; font-size: 1.3rem;
+    }
+    .modal-img {
+      width: 100%; height: 220px;
+      object-fit: cover;
+      border-radius: 12px; margin-bottom: 1rem;
+    }
+    .ingredient-list { list-style: none; padding: 0; }
+    .ingredient-list li {
+      display: flex; align-items: center; gap: 8px;
+      padding: 5px 0; border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .ingredient-list li::before { content: '•'; color: var(--rust); font-size: 1.2rem; }
+    .star-rating { display: flex; gap: 4px; cursor: pointer; }
+    .star-rating i { font-size: 1.4rem; color: #ddd; transition: color 0.2s; }
+    .star-rating i.active { color: var(--amber); }
+
+    /* ========== TOAST ========== */
+    .toast-container { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999; }
+    .toast {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      min-width: 270px;
+      box-shadow: 0 8px 32px var(--shadow);
+    }
+    .toast-header { border-bottom: 1px solid var(--border); background: transparent; color: var(--text); }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeLeft {
+      from { opacity: 0; transform: translateX(30px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ========== SEARCH RESULTS ========== */
+    #searchResults {
+      display: none;
+      position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 40px var(--shadow);
+      z-index: 200; margin-top: 6px; overflow: hidden;
+    }
+    .search-result-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 14px; cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .search-result-item:last-child { border-bottom: none; }
+    .search-result-item:hover { background: var(--light-gray); }
+    .search-result-item img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; }
+    .search-result-item .info .name { font-weight: 600; font-size: 0.9rem; color: var(--text); }
+    .search-result-item .info .cat { font-size: 0.78rem; color: var(--mid); }
+
+    /* ========== MISC ========== */
+    .no-results { text-align: center; padding: 3rem 1rem; color: var(--mid); }
+    .no-results i { font-size: 3rem; color: var(--border); margin-bottom: 1rem; }
+
+    @media (max-width: 768px) {
+      .hero { padding: 3rem 0 2rem; text-align: center; }
+      .hero p.lead { margin: 0 auto 2rem; }
+      .hero-stats { justify-content: center; }
+      .hero-img-wrap { margin-top: 2.5rem; }
+      .hero-float-card.card1 { left: 0; }
+      .hero-float-card.card2 { right: 0; }
+      .btn-hero-secondary { margin-left: 0; margin-top: 10px; }
+      .hero-btns { display: flex; flex-direction: column; align-items: center; }
+      .newsletter-form { flex-direction: column; }
+      .search-wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Flavor<span>Verse</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="breakfast.html">Breakfast</a></li>
+        <li class="nav-item"><a class="nav-link" href="lunch.html">Lunch</a></li>
+        <li class="nav-item"><a class="nav-link" href="dinner.html">Dinner</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      </ul>
+      <div class="d-flex align-items-center ms-3 gap-1">
+        <a href="login.html" class="nav-link btn-nav-login">Login</a>
+        <a href="signup.html" class="nav-link btn-nav-signup">Sign Up</a>
+        <button id="darkToggle" title="Toggle dark mode"><i class="bi bi-moon-fill"></i></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div class="hero-badge"><i class="bi bi-fire"></i> 500+ Recipes & Counting</div>
+        <h1>Discover Recipes <br>That <span class="accent">Inspire</span> You</h1>
+        <p class="lead">From quick weekday breakfasts to indulgent weekend dinners — FlavorVerse is your creative kitchen companion.</p>
+        <div class="hero-btns">
+          <a href="#recipes" class="btn-hero-primary">Explore Recipes</a>
+          <a href="about.html" class="btn-hero-secondary">Our Story</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">500+</div><div class="lbl">Recipes</div></div>
+          <div class="hero-stat"><div class="num">120+</div><div class="lbl">Chefs</div></div>
+          <div class="hero-stat"><div class="num">40k+</div><div class="lbl">Food Lovers</div></div>
+        </div>
+      </div>
+      <div class="col-lg-6 mt-4 mt-lg-0">
+        <div class="hero-img-wrap">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=80" alt="Hero food" />
+          <div class="hero-float-card card1">
+            <div class="label">🥗 Avocado Toast</div>
+            <div class="sub">⏱ 10 min · Easy</div>
+            <div class="stars">★★★★★</div>
+          </div>
+          <div class="hero-float-card card2">
+            <div class="label">🔥 Trending Now</div>
+            <div class="sub">48 saves today</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SEARCH BAR ========== -->
+<section class="search-section">
+  <div class="container">
+    <div class="search-wrap position-relative">
+      <div class="search-input-wrap">
+        <i class="bi bi-search"></i>
+        <input type="text" id="searchInput" placeholder="Search recipes, ingredients..." autocomplete="off"/>
+        <div id="searchResults"></div>
+      </div>
+      <button class="btn-search" onclick="doSearch()"><i class="bi bi-search me-1"></i>Search</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CATEGORIES ========== -->
+<section class="categories-section" id="categories">
+  <div class="container text-center">
+    <div class="section-label reveal">Browse by Category</div>
+    <h2 class="section-title reveal">What Are You Craving?</h2>
+    <div class="cat-pills reveal">
+      <a href="breakfast.html" class="cat-pill"><span class="icon">🍳</span> Breakfast</a>
+      <a href="lunch.html" class="cat-pill"><span class="icon">🥗</span> Lunch</a>
+      <a href="dinner.html" class="cat-pill"><span class="icon">🍝</span> Dinner</a>
+      <span class="cat-pill" onclick="filterCards('dessert')"><span class="icon">🍰</span> Desserts</span>
+      <span class="cat-pill" onclick="filterCards('quick')"><span class="icon">⚡</span> Quick & Easy</span>
+      <span class="cat-pill" onclick="filterCards('vegan')"><span class="icon">🌿</span> Vegan</span>
+      <span class="cat-pill" onclick="filterCards('all')"><span class="icon">✨</span> All Recipes</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FEATURED CAROUSEL ========== -->
+<section class="featured-section" id="featured">
+  <div class="container">
+    <div class="row align-items-center mb-3">
+      <div class="col">
+        <div class="section-label reveal">Editor's Pick</div>
+        <h2 class="section-title reveal">Featured Recipes</h2>
+      </div>
+    </div>
+    <div id="featuredCarousel" class="carousel slide reveal" data-bs-ride="carousel">
+      <div class="carousel-inner" style="border-radius:18px;">
+        <div class="carousel-item active">
+          <div style="position:relative;">
+            <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=1200&q=80" class="d-block w-100" alt="Pasta" style="height:420px;object-fit:cover;border-radius:18px;filter:brightness(0.72)"/>
+            <div class="carousel-caption-custom">
+              <div class="carousel-badge">🍝 Dinner</div>
+              <h3>Truffle Mushroom Tagliatelle</h3>
+              <p>⏱ 35 min &nbsp;·&nbsp; ★★★★★ 4.9 &nbsp;·&nbsp; 230 saves</p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div style="position:relative;">
+            <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=1200&q=80" class="d-block w-100" alt="French Toast" style="height:420px;object-fit:cover;border-radius:18px;filter:brightness(0.72)"/>
+            <div class="carousel-caption-custom">
+              <div class="carousel-badge">🍳 Breakfast</div>
+              <h3>Classic French Toast Supreme</h3>
+              <p>⏱ 20 min &nbsp;·&nbsp; ★★★★☆ 4.7 &nbsp;·&nbsp; 184 saves</p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div style="position:relative;">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=1200&q=80" class="d-block w-100" alt="Dessert" style="height:420px;object-fit:cover;border-radius:18px;filter:brightness(0.72)"/>
+            <div class="carousel-caption-custom">
+              <div class="carousel-badge">🍰 Dessert</div>
+              <h3>Lemon Lavender Tart</h3>
+              <p>⏱ 55 min &nbsp;·&nbsp; ★★★★★ 5.0 &nbsp;·&nbsp; 310 saves</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== RECIPES GRID ========== -->
+<section class="recipes-section" id="recipes">
+  <div class="container">
+    <div class="row align-items-center mb-4">
+      <div class="col">
+        <div class="section-label reveal">Today's Picks</div>
+        <h2 class="section-title reveal">Popular Recipes</h2>
+        <p class="section-sub reveal">Loved by thousands of home cooks worldwide</p>
+      </div>
+    </div>
+    <div class="row g-4" id="recipeGrid">
+      <!-- Cards injected by JS -->
+    </div>
+    <div id="noResults" class="no-results d-none">
+      <i class="bi bi-search d-block"></i>
+      <h5>No recipes found</h5>
+      <p>Try a different category or search term.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRENDING ========== -->
+<section class="trending-section" style="background:var(--warm-white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="row align-items-start">
+      <div class="col-lg-5 mb-4 mb-lg-0">
+        <div class="section-label reveal">Hot Right Now</div>
+        <h2 class="section-title reveal">Trending This Week</h2>
+        <p class="section-sub reveal mt-2">The most saved & cooked recipes in our community right now.</p>
+        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80" style="width:100%;border-radius:18px;margin-top:1.5rem;object-fit:cover;height:240px;" class="reveal" alt="food"/>
+      </div>
+      <div class="col-lg-7" id="trendingList">
+        <!-- Trending items injected by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== NEWSLETTER ========== -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-md-6">
+        <h2>Get Weekly Recipe Inspiration</h2>
+        <p>Join 40,000+ food lovers who get our curated picks every Friday.</p>
+      </div>
+      <div class="col-md-6 d-flex justify-content-md-end">
+        <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+          <input type="email" placeholder="Your email address" required/>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">Flavor<span>Verse</span></div>
+        <p>A community where food lovers share, discover, and fall in love with cooking all over again.</p>
+        <div class="footer-socials mt-3">
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-pinterest"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6 footer-links">
+        <h6>Recipes</h6>
+        <a href="breakfast.html">Breakfast</a>
+        <a href="lunch.html">Lunch</a>
+        <a href="dinner.html">Dinner</a>
+        <a href="#">Desserts</a>
+        <a href="#">Vegan</a>
+      </div>
+      <div class="col-lg-2 col-6 footer-links">
+        <h6>Company</h6>
+        <a href="about.html">About Us</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+      <div class="col-lg-4 footer-links">
+        <h6>Support</h6>
+        <a href="#">Help Center</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 FlavorVerse. All rights reserved.</span>
+      <span>Made with ❤️ for food lovers everywhere</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== RECIPE MODAL ========== -->
+<div class="modal fade" id="recipeModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle">Recipe Title</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImg" src="" alt="" class="modal-img"/>
+        <div class="row mb-3">
+          <div class="col-4 text-center">
+            <div style="font-size:0.75rem;color:var(--mid);text-transform:uppercase;letter-spacing:1px;">Time</div>
+            <div id="modalTime" style="font-weight:700;color:var(--text);">–</div>
+          </div>
+          <div class="col-4 text-center">
+            <div style="font-size:0.75rem;color:var(--mid);text-transform:uppercase;letter-spacing:1px;">Difficulty</div>
+            <div id="modalDiff" style="font-weight:700;color:var(--text);">–</div>
+          </div>
+          <div class="col-4 text-center">
+            <div style="font-size:0.75rem;color:var(--mid);text-transform:uppercase;letter-spacing:1px;">Serves</div>
+            <div id="modalServes" style="font-weight:700;color:var(--text);">–</div>
+          </div>
+        </div>
+        <p id="modalDesc" style="color:var(--mid);font-size:0.92rem;line-height:1.7;"></p>
+        <h6 style="font-weight:700;margin:1rem 0 0.5rem;">Ingredients</h6>
+        <ul class="ingredient-list" id="modalIngredients"></ul>
+        <h6 style="font-weight:700;margin:1.2rem 0 0.5rem;">Rate This Recipe</h6>
+        <div class="star-rating" id="starRating">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-sm" style="background:var(--rust);color:#fff;border:none;border-radius:8px;" id="modalFavBtn" onclick="toggleModalFav()">❤️ Save to Favorites</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TOAST ========== -->
+<div class="toast-container">
+  <div id="liveToast" class="toast" role="alert">
+    <div class="toast-header">
+      <span class="me-auto fw-700" id="toastTitle">FlavorVerse</span>
+      <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+    </div>
+    <div class="toast-body" id="toastMsg"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ========== DATA ========== */
+const recipes = [
+  { id:1, title:"Fluffy Blueberry Pancakes", cat:"breakfast", img:"https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80", time:"25 min", diff:"Easy", serves:4, rating:4.8, ratingCount:312, desc:"Light, fluffy stacks loaded with fresh blueberries and a drizzle of maple syrup — the perfect weekend morning treat.", ingredients:["2 cups flour","2 eggs","1½ cups milk","1 cup blueberries","2 tbsp sugar","1 tsp baking powder","Pinch of salt","Butter for pan"] },
+  { id:2, title:"Avocado Toast with Poached Egg", cat:"breakfast", img:"https://images.unsplash.com/photo-1588137378633-dea1336ce1e2?w=600&q=80", time:"15 min", diff:"Easy", serves:2, rating:4.7, ratingCount:218, desc:"Creamy smashed avocado on sourdough topped with a perfectly poached egg, chili flakes and everything bagel seasoning.", ingredients:["2 slices sourdough","1 ripe avocado","2 eggs","Lemon juice","Chili flakes","Sea salt & pepper","Everything bagel seasoning"] },
+  { id:3, title:"Classic Caesar Salad", cat:"lunch", img:"https://images.unsplash.com/photo-1550304943-4f24f54ddde9?w=600&q=80", time:"20 min", diff:"Easy", serves:4, rating:4.6, ratingCount:178, desc:"Crisp romaine lettuce with homemade Caesar dressing, Parmesan shavings and golden croutons.", ingredients:["Romaine lettuce","Parmesan","Croutons","Caesar dressing","Anchovy paste","Garlic","Lemon juice","Worcestershire"] },
+  { id:4, title:"Thai Green Curry", cat:"dinner", img:"https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600&q=80", time:"40 min", diff:"Medium", serves:4, rating:4.9, ratingCount:402, desc:"Fragrant Thai green curry with coconut milk, fresh vegetables and tender chicken in an aromatic herb paste.", ingredients:["400ml coconut milk","3 tbsp green curry paste","500g chicken","Zucchini","Bell peppers","Kaffir lime leaves","Fish sauce","Jasmine rice"] },
+  { id:5, title:"Lemon Blueberry Cheesecake", cat:"dessert", img:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600&q=80", time:"4 hrs", diff:"Hard", serves:10, rating:5.0, ratingCount:289, desc:"Silky smooth no-bake cheesecake with a buttery biscuit base, zesty lemon filling and blueberry compote.", ingredients:["Digestive biscuits","Butter","Cream cheese","Whipping cream","Lemon zest","Blueberries","Sugar","Gelatin"] },
+  { id:6, title:"One-Pot Shakshuka", cat:"quick", img:"https://images.unsplash.com/photo-1562802378-063ec186a863?w=600&q=80", time:"25 min", diff:"Easy", serves:4, rating:4.8, ratingCount:345, desc:"Eggs poached in a spiced tomato and pepper sauce — a stunning brunch or dinner ready in under 30 minutes.", ingredients:["6 eggs","2 cans crushed tomato","Bell peppers","Onion","Cumin","Paprika","Feta cheese","Fresh coriander"] },
+  { id:7, title:"Mushroom Risotto", cat:"dinner", img:"https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=600&q=80", time:"45 min", diff:"Medium", serves:4, rating:4.7, ratingCount:231, desc:"Creamy Arborio rice with sautéed mixed mushrooms, white wine, Parmesan and a touch of truffle oil.", ingredients:["Arborio rice","Mixed mushrooms","Vegetable stock","White wine","Parmesan","Onion","Garlic","Truffle oil","Butter"] },
+  { id:8, title:"Vegan Buddha Bowl", cat:"vegan", img:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80", time:"30 min", diff:"Easy", serves:2, rating:4.6, ratingCount:196, desc:"A nourishing bowl packed with roasted sweet potato, chickpeas, quinoa, avocado and tahini dressing.", ingredients:["Quinoa","Sweet potato","Chickpeas","Avocado","Kale","Tahini","Lemon","Olive oil","Sesame seeds"] },
+];
+
+const trending = [
+  { title:"Spicy Korean Ramen", cat:"Dinner · 35 min", img:"https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=200&q=80" },
+  { title:"Matcha Overnight Oats", cat:"Breakfast · 5 min", img:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&q=80" },
+  { title:"Mango Coconut Smoothie", cat:"Quick · 5 min", img:"https://images.unsplash.com/photo-1448043552756-e747b7a2b2b8?w=200&q=80" },
+  { title:"BBQ Pulled Pork Tacos", cat:"Dinner · 90 min", img:"https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=200&q=80" },
+  { title:"Honey Garlic Salmon", cat:"Dinner · 25 min", img:"https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=200&q=80" },
+];
+
+/* ========== STATE ========== */
+let currentFilter = 'all';
+let currentRecipe = null;
+const favs = JSON.parse(localStorage.getItem('fv_favs') || '[]');
+
+/* ========== RENDER RECIPES ========== */
+function renderRecipes(list) {
+  const grid = document.getElementById('recipeGrid');
+  const noR = document.getElementById('noResults');
+  if (!list.length) { grid.innerHTML=''; noR.classList.remove('d-none'); return; }
+  noR.classList.add('d-none');
+  grid.innerHTML = list.map(r => `
+    <div class="col-sm-6 col-lg-3 reveal">
+      <div class="recipe-card" onclick="openModal(${r.id})">
+        <div class="recipe-card-img">
+          <img src="${r.img}" alt="${r.title}" loading="lazy"/>
+          <span class="recipe-card-badge">${r.cat}</span>
+          <button class="fav-btn ${favs.includes(r.id)?'active':''}" onclick="event.stopPropagation();toggleFav(${r.id},this)" title="Save">
+            <i class="bi bi-heart${favs.includes(r.id)?'-fill':''}"></i>
+          </button>
+        </div>
+        <div class="recipe-card-body">
+          <div class="recipe-card-meta">
+            <span><i class="bi bi-clock"></i> ${r.time}</span>
+            <span><i class="bi bi-bar-chart"></i> ${r.diff}</span>
+            <span><i class="bi bi-people"></i> ${r.serves}</span>
+          </div>
+          <div class="recipe-card-title">${r.title}</div>
+          <div class="recipe-card-desc">${r.desc.slice(0,90)}…</div>
+          <div class="recipe-card-footer">
+            <div class="rating">
+              ${'★'.repeat(Math.round(r.rating))}${'☆'.repeat(5-Math.round(r.rating))}
+              <span>${r.rating} (${r.ratingCount})</span>
+            </div>
+            <button class="btn-view">View</button>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+  observeReveal();
+}
+
+function filterCards(cat) {
+  currentFilter = cat;
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  const list = cat === 'all' ? recipes : recipes.filter(r => r.cat === cat);
+  renderRecipes(list);
+}
+
+/* ========== TRENDING ========== */
+function renderTrending() {
+  document.getElementById('trendingList').innerHTML = trending.map((t,i) => `
+    <div class="trending-item reveal">
+      <div class="trending-num">0${i+1}</div>
+      <img src="${t.img}" alt="${t.title}" class="trending-img"/>
+      <div class="trending-info">
+        <div class="title">${t.title}</div>
+        <div class="meta">🍽 ${t.cat}</div>
+      </div>
+      <span style="margin-left:auto;font-size:0.8rem;color:var(--mid);">🔥</span>
+    </div>`).join('');
+  observeReveal();
+}
+
+/* ========== SEARCH ========== */
+document.getElementById('searchInput').addEventListener('input', function() {
+  const q = this.value.trim().toLowerCase();
+  const box = document.getElementById('searchResults');
+  if (!q) { box.style.display='none'; return; }
+  const matches = recipes.filter(r => r.title.toLowerCase().includes(q) || r.cat.includes(q));
+  if (!matches.length) { box.style.display='none'; return; }
+  box.style.display='block';
+  box.innerHTML = matches.map(r => `
+    <div class="search-result-item" onclick="openModal(${r.id});document.getElementById('searchResults').style.display='none'">
+      <img src="${r.img}" alt=""/>
+      <div class="info"><div class="name">${r.title}</div><div class="cat">${r.cat} · ${r.time}</div></div>
+    </div>`).join('');
+});
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.search-input-wrap')) document.getElementById('searchResults').style.display='none';
+});
+
+function doSearch() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  document.getElementById('searchResults').style.display='none';
+  if (!q) return;
+  const list = recipes.filter(r => r.title.toLowerCase().includes(q) || r.cat.includes(q) || r.ingredients.some(i=>i.toLowerCase().includes(q)));
+  renderRecipes(list);
+  document.getElementById('recipes').scrollIntoView({behavior:'smooth'});
+}
+
+document.getElementById('searchInput').addEventListener('keydown', e => { if(e.key==='Enter') doSearch(); });
+
+/* ========== MODAL ========== */
+let modalRecipeId = null;
+function openModal(id) {
+  const r = recipes.find(x => x.id === id);
+  if (!r) return;
+  currentRecipe = r; modalRecipeId = id;
+  document.getElementById('modalTitle').textContent = r.title;
+  document.getElementById('modalImg').src = r.img;
+  document.getElementById('modalTime').textContent = r.time;
+  document.getElementById('modalDiff').textContent = r.diff;
+  document.getElementById('modalServes').textContent = r.serves + ' ppl';
+  document.getElementById('modalDesc').textContent = r.desc;
+  document.getElementById('modalIngredients').innerHTML = r.ingredients.map(i => `<li>${i}</li>`).join('');
+  const isFav = favs.includes(id);
+  document.getElementById('modalFavBtn').innerHTML = isFav ? '💔 Remove Favorite' : '❤️ Save to Favorites';
+  initStarRating();
+  new bootstrap.Modal(document.getElementById('recipeModal')).show();
+}
+
+function toggleModalFav() {
+  if (!modalRecipeId) return;
+  toggleFavById(modalRecipeId);
+  const isFav = favs.includes(modalRecipeId);
+  document.getElementById('modalFavBtn').innerHTML = isFav ? '💔 Remove Favorite' : '❤️ Save to Favorites';
+}
+
+/* ========== FAVORITES ========== */
+function toggleFav(id, btn) {
+  toggleFavById(id);
+  const isFav = favs.includes(id);
+  btn.classList.toggle('active', isFav);
+  btn.innerHTML = `<i class="bi bi-heart${isFav?'-fill':''}"></i>`;
+}
+
+function toggleFavById(id) {
+  const idx = favs.indexOf(id);
+  if (idx > -1) { favs.splice(idx,1); showToast('Removed','Recipe removed from favorites.'); }
+  else { favs.push(id); showToast('Saved ❤️','Recipe added to your favorites!'); }
+  localStorage.setItem('fv_favs', JSON.stringify(favs));
+}
+
+/* ========== STAR RATING ========== */
+function initStarRating() {
+  const stars = document.querySelectorAll('#starRating i');
+  stars.forEach((s,i) => {
+    s.classList.toggle('active', i < 4);
+    s.onclick = () => { stars.forEach((x,j) => x.classList.toggle('active', j<=i)); showToast('Rated!','Thanks for rating this recipe!'); };
+    s.onmouseover = () => stars.forEach((x,j) => x.classList.toggle('active', j<=i));
+    s.onmouseout = () => { /* keep selection */ };
+  });
+}
+
+/* ========== TOAST ========== */
+function showToast(title, msg) {
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastMsg').textContent = msg;
+  const t = new bootstrap.Toast(document.getElementById('liveToast'), {delay:2800});
+  t.show();
+}
+
+/* ========== DARK MODE ========== */
+const html = document.documentElement;
+const btn = document.getElementById('darkToggle');
+const saved = localStorage.getItem('fv_theme') || 'light';
+html.setAttribute('data-theme', saved);
+btn.innerHTML = saved==='dark' ? '<i class="bi bi-sun-fill"></i>' : '<i class="bi bi-moon-fill"></i>';
+btn.onclick = () => {
+  const next = html.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  btn.innerHTML = next==='dark' ? '<i class="bi bi-sun-fill"></i>' : '<i class="bi bi-moon-fill"></i>';
+  localStorage.setItem('fv_theme', next);
+};
+
+/* ========== SCROLL REVEAL ========== */
+function observeReveal() {
+  const els = document.querySelectorAll('.reveal:not(.visible)');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e,i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.12});
+  els.forEach(el => obs.observe(el));
+}
+
+/* ========== NEWSLETTER ========== */
+function subscribeNewsletter(e) {
+  e.preventDefault();
+  showToast('Subscribed! 🎉','Welcome to FlavorVerse — check your inbox!');
+  e.target.reset();
+}
+
+/* ========== INIT ========== */
+renderRecipes(recipes);
+renderTrending();
+observeReveal();
+</script>
+</body>
+</html>
